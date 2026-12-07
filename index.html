@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il mio 18° compleanno</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at 20% 20%, #fff8ee, transparent 35%),
+    radial-gradient(circle at 80% 75%, #e8c5c8, transparent 40%),
+    linear-gradient(135deg, #f7e8d5, #e9c9bd, #f8ead9);
+  overflow: hidden;
+  color: #875b52;
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#d5a65f 1px, transparent 1.5px);
+  background-size: 37px 43px, 61px 67px;
+  opacity: .55;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: min(90%, 420px);
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 185px;
+  margin: 35px auto 25px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #f9e6d2, #d9b17d);
+  border: 2px solid #fff4e2;
+  box-shadow: 0 15px 40px #956b5540;
+  border-radius: 5px;
+  transition: transform .5s;
+}
+
+.envelope:hover { transform: translateY(-6px); }
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fcebdc, #c99d70);
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, #d9b17d, #f9e6d2);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  z-index: 4;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8b7b7, #b97879);
+  color: #fff5e9;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.hint {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+.invitation {
+  display: none;
+  background: #fff9f0eF;
+  border: 1px solid #d6b47f;
+  outline: 1px solid #d6b47f;
+  outline-offset: 7px;
+  padding: 45px 22px;
+  animation: appear 1s ease;
+  box-shadow: 0 15px 45px #875b5225;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.invitation .small {
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.invitation h1 {
+  font-size: clamp(29px, 8vw, 42px);
+  line-height: 1.25;
+  font-weight: normal;
+  color: #a56d70;
+  margin: 22px 0;
+}
+
+.invitation .name {
+  font-size: 28px;
+  font-style: italic;
+  color: #b58b55;
+  margin-top: 30px;
+}
+
+.opened .flap {
+  transform: rotateX(180deg);
+}
+
+.opened .seal { display: none; }
+.opened .envelope { display: none; }
+.opened .hint { display: none; }
+.opened .invitation { display: block; }
+</style>
+</head>
+<body>
+<div class="sparkles"></div>
+
+<main class="container" id="main">
+  <div class="envelope" onclick="openInvitation()">
+    <div class="flap"></div>
+    <div class="front"></div>
+    <div class="seal">18</div>
+  </div>
+
+  <p class="hint">Clicca per aprire</p>
+
+  <section class="invitation">
+    <p class="small">SEI INVITATO/A AL MIO</p>
+    <h1>18°<br>COMPLEANNO</h1>
+    <div class="name">Ginevra</div>
+  </section>
+</main>
+
+<script>
+function openInvitation() {
+  document.getElementById("main").classList.add("opened");
+}
+</script>
+</body>
+</html>
